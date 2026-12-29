@@ -1,6 +1,6 @@
 # SystemForms
 
-Plataforma de encuestas anónimas tipo Google Forms, diseñada con foco en **simplicidad**, **seguridad**, **privacidad** y **bajo costo de operación** sobre **SQLite (modo WAL)**.
+Plataforma de encuestas anónimas tipo Google Forms, diseñada con foco en **simplicidad**, **seguridad**, **privacidad** y **bajo costo de operación**. Construida con **Laravel 11 + Inertia/Vue 3** y desplegada en **Laravel Cloud** con **PostgreSQL serverless**.
 
 Creada por **David Agudelo Valencia** · [LinkedIn](https://www.linkedin.com/in/david-agudelo-valencia/)
 
@@ -25,7 +25,7 @@ Creada por **David Agudelo Valencia** · [LinkedIn](https://www.linkedin.com/in/
 
 - **Backend:** PHP 8.2+, Laravel 11, Laravel Jetstream 5 (Fortify), Inertia.js Laravel 2, Ziggy 2.
 - **Frontend:** Vue 3, Inertia.js Vue 3 (`@inertiajs/vue3`), Vite 6, Tailwind CSS 3, Axios.
-- **Base de datos:** SQLite con `journal_mode=WAL`, `busy_timeout=5000`, `synchronous=NORMAL` y `foreign_key_constraints=true`.
+- **Base de datos:** PostgreSQL serverless en producción (Laravel Cloud); SQLite con `journal_mode=WAL`, `busy_timeout=5000`, `synchronous=NORMAL` y `foreign_key_constraints=true` para desarrollo local y pruebas en memoria.
 - **Caché:** `CACHE_STORE` para encuestas publicadas con invalidación inmediata al editar, publicar, cerrar o eliminar.
 
 ---
@@ -77,7 +77,7 @@ php artisan serve
 
 ## Cron en producción
 
-El comando `surveys:purge-expired` está programado cada hora en `routes/console.php`. Configura el scheduler de Laravel en tu servidor:
+El comando `surveys:purge-expired` está programado cada hora en `routes/console.php`. En Laravel Cloud basta con activar el **Scheduler** en la instancia de la aplicación; Cloud lee `schedule:list` en el deploy y despierta la app solo cuando la tarea está programada. En un servidor propio, usa:
 
 ```cron
 * * * * * cd /ruta/al/proyecto && php artisan schedule:run >> /dev/null 2>&1
