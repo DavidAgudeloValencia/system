@@ -16,7 +16,8 @@ Creada por **David Agudelo Valencia** · [LinkedIn](https://www.linkedin.com/in/
 - **Caducidad y borrado automático:** al vencer, la encuesta deja de aceptar respuestas; el creador dispone de **7 días de gracia** para consultar y exportar resultados antes de su eliminación automática (`surveys:purge-expired`).
 - **Resultados y exportación:** resumen precalculado (`summary_json`) en 1 lectura, respuestas individuales paginadas y exportación CSV en streaming con protección contra *CSV injection*.
 - **Bilingüe ES / EN:** español por defecto (`APP_LOCALE=es`) con selector en vivo (`/locale/{locale}`).
-- **Identidad visual:** estilo industrial minimalista/brutalista basado en `DESING.md` (`#E6E6E6`, `#FA4A28`, `#111111`, `#4A4A4A`), con páginas personalizadas de inicio, panel, formulario público, login/Jetstream y error `404`.
+- **Identidad visual:** estilo industrial minimalista/brutalista basado en `DESING.md` (`#E6E6E6`, `#FA4A28`, `#111111`, `#4A4A4A`), con páginas personalizadas de inicio, panel, formulario público, login/registro, páginas legales y error `404`. Icono de marca propio (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `site.webmanifest`).
+- **Cumplimiento legal:** páginas bilingües de Términos y Condiciones (`/terminos`), Política de Privacidad (`/privacidad`), Política de Cookies (`/cookies`) y Aviso Legal (`/aviso-legal`), con aceptación obligatoria de términos en el registro (`users.terms_accepted_at`).
 
 ---
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PublicSurveyController;
 use App\Http\Controllers\SurveyFormController;
 use App\Http\Controllers\SurveyResultController;
@@ -27,6 +28,12 @@ Route::get('/locale/{locale}', function (string $locale) {
 
     return back();
 })->name('locale.switch');
+
+// Páginas legales (públicas, bilingües ES/EN según la sesión)
+Route::get('/terminos', [LegalController::class, 'show'])->defaults('document', 'terms')->name('legal.terms');
+Route::get('/privacidad', [LegalController::class, 'show'])->defaults('document', 'privacy')->name('legal.privacy');
+Route::get('/cookies', [LegalController::class, 'show'])->defaults('document', 'cookies')->name('legal.cookies');
+Route::get('/aviso-legal', [LegalController::class, 'show'])->defaults('document', 'notice')->name('legal.notice');
 
 Route::middleware(['auth'])->get('/dashboard', function () {
     return redirect()->route('my-surveys.index');

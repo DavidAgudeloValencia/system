@@ -116,7 +116,13 @@ const submit = () => {
         </main>
 
         <footer class="max-w-md w-full mx-auto text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">
-            {{ t.footer_note }}
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Link :href="route('legal.terms')" class="hover:text-[#111111] transition-colors">{{ t.legal_terms }}</Link>
+                <Link :href="route('legal.privacy')" class="hover:text-[#111111] transition-colors">{{ t.legal_privacy }}</Link>
+                <Link :href="route('legal.cookies')" class="hover:text-[#111111] transition-colors">{{ t.legal_cookies }}</Link>
+                <Link :href="route('legal.notice')" class="hover:text-[#111111] transition-colors">{{ t.legal_notice }}</Link>
+            </div>
+            <p class="mt-2">{{ t.footer_note }}</p>
         </footer>
     </div>
 </template>

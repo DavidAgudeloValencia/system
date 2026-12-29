@@ -183,11 +183,15 @@ const creator = {
                 <span class="mx-2">·</span>
                 <span>{{ creator.role }}</span>
             </div>
-            <div class="flex items-center gap-6">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link :href="route('legal.terms')" class="hover:text-[#111111] transition-colors">{{ t.legal_terms }}</Link>
+                <Link :href="route('legal.privacy')" class="hover:text-[#111111] transition-colors">{{ t.legal_privacy }}</Link>
+                <Link :href="route('legal.cookies')" class="hover:text-[#111111] transition-colors">{{ t.legal_cookies }}</Link>
+                <Link :href="route('legal.notice')" class="hover:text-[#111111] transition-colors">{{ t.legal_notice }}</Link>
                 <a :href="creator.linkedin" target="_blank" rel="noopener noreferrer" class="text-[#111111] hover:text-[#FA4A28] transition-colors">
                     LINKEDIN ↗
                 </a>
-                <span>{{ t.footer_note }}</span>
+                <span class="hidden sm:inline">{{ t.footer_note }}</span>
             </div>
         </footer>
     </div>

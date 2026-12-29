@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
 
 const props = defineProps({
@@ -171,6 +171,16 @@ async function submit() {
                     {{ submitting ? 'ENVIANDO...' : 'ENVIAR RESPUESTA →' }}
                 </button>
             </form>
+
+            <footer class="mt-8 pt-4 border-t border-[#111111]/15 flex flex-wrap items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">
+                <span>SYSTEMFORMS · RESPUESTA ANÓNIMA</span>
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <Link :href="route('legal.terms')" class="hover:text-[#111111] transition-colors">{{ $page.props.translations?.legal_terms || 'TÉRMINOS' }}</Link>
+                    <Link :href="route('legal.privacy')" class="hover:text-[#111111] transition-colors">{{ $page.props.translations?.legal_privacy || 'PRIVACIDAD' }}</Link>
+                    <Link :href="route('legal.cookies')" class="hover:text-[#111111] transition-colors">{{ $page.props.translations?.legal_cookies || 'COOKIES' }}</Link>
+                    <Link :href="route('legal.notice')" class="hover:text-[#111111] transition-colors">{{ $page.props.translations?.legal_notice || 'AVISO LEGAL' }}</Link>
+                </div>
+            </footer>
         </div>
     </div>
 </template>
