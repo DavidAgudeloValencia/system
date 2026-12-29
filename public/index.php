@@ -2,6 +2,9 @@
 
 use Illuminate\Http\Request;
 
+// Evita que avisos de deprecación de PHP 8.5 en vendor/ rompan respuestas HTML/JSON
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+
 define('LARAVEL_START', microtime(true));
 
 // Determine if the application is in maintenance mode...

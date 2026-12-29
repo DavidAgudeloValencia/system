@@ -1,66 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SystemForms
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plataforma de encuestas anónimas tipo Google Forms, diseñada con foco en **simplicidad**, **seguridad**, **privacidad** y **bajo costo de operación** sobre **SQLite (modo WAL)**.
 
-## About Laravel
+Creada por **David Agudelo Valencia** · [LinkedIn](https://www.linkedin.com/in/david-agudelo-valencia/)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Características principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Gestión privada por usuario:** crear, editar, publicar, cerrar, duplicar y eliminar encuestas. Cada creador solo ve y administra sus propios datos (`SurveyFormPolicy`).
+- **7 tipos de pregunta:** texto corto, párrafo, opción única, casillas, lista desplegable, escala y fecha (obligatorias u opcionales).
+- **Respuestas anónimas sin cuenta:** acceso mediante token público difícil de adivinar (`/f/{token}`).
+- **Anti-bot sin terceros:** campo honeypot oculto, tiempo mínimo de llenado firmado (`Crypt`), `RateLimiter` por IP/token y límite de tamaño de payload.
+- **Anti-duplicados sin datos personales:** `submission_hash` HMAC único por `(survey_id, submission_hash)`.
+- **Caducidad y borrado automático:** al vencer, la encuesta deja de aceptar respuestas; el creador dispone de **7 días de gracia** para consultar y exportar resultados antes de su eliminación automática (`surveys:purge-expired`).
+- **Resultados y exportación:** resumen precalculado (`summary_json`) en 1 lectura, respuestas individuales paginadas y exportación CSV en streaming con protección contra *CSV injection*.
+- **Bilingüe ES / EN:** español por defecto (`APP_LOCALE=es`) con selector en vivo (`/locale/{locale}`).
+- **Identidad visual:** estilo industrial minimalista/brutalista basado en `DESING.md` (`#E6E6E6`, `#FA4A28`, `#111111`, `#4A4A4A`), con páginas personalizadas de inicio, panel, formulario público, login/Jetstream y error `404`.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Stack tecnológico
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Backend:** PHP 8.2+, Laravel 11, Laravel Jetstream 5 (Fortify), Inertia.js Laravel 2, Ziggy 2.
+- **Frontend:** Vue 3, Inertia.js Vue 3 (`@inertiajs/vue3`), Vite 6, Tailwind CSS 3, Axios.
+- **Base de datos:** SQLite con `journal_mode=WAL`, `busy_timeout=5000`, `synchronous=NORMAL` y `foreign_key_constraints=true`.
+- **Caché:** `CACHE_STORE` para encuestas publicadas con invalidación inmediata al editar, publicar, cerrar o eliminar.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Modelo de datos optimizado
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+En lugar de almacenar una fila por cada pregunta respondida, cada envío se guarda en una sola fila JSON:
 
-### Premium Partners
+- `users`: creadores registrados (autenticación estándar de Jetstream/Fortify).
+- `surveys`: `user_id`, `public_token` (unique), `title`, `description`, `status` (`draft`, `published`, `closed`, `expired`), `questions_json`, `summary_json` (contadores precalculados), `responses_count`, `expires_at`, `delete_at`, `closed_at`.
+- `survey_responses`: `survey_id`, `submission_hash` (unique por encuesta), `answers_json`, `created_at` (sin `updated_at`).
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+---
 
-## Contributing
+## Límites centralizados (`config/survey.php`)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Todos los límites se definen en un único archivo y se validan en el servidor:
 
-## Code of Conduct
+| Límite | Valor |
+|---|---|
+| Encuestas activas por usuario | `10` |
+| Preguntas por encuesta | `30` |
+| Opciones por pregunta | `10` |
+| Respuestas por encuesta | `500` |
+| Texto corto | `200` caracteres |
+| Párrafo | `1,000` caracteres |
+| Vigencia máxima | `30` días |
+| Periodo de gracia | `7` días |
+| Tamaño máximo por envío | `32 KB` |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Instalación y ejecución local
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cp .env.example .env
+composer install
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate
+npm install
+npm run build
+php artisan serve
+```
 
-## License
+> **Nota para PHP 8.5+:** si `composer.lock` reporta restricción de versión en `nette/schema` o `nette/utils`, usa `composer install --ignore-platform-req=php`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Cron en producción
+
+El comando `surveys:purge-expired` está programado cada hora en `routes/console.php`. Configura el scheduler de Laravel en tu servidor:
+
+```cron
+* * * * * cd /ruta/al/proyecto && php artisan schedule:run >> /dev/null 2>&1
+```
+
+---
+
+## Pruebas
+
+```bash
+php artisan test --filter=SurveyPlatformTest
+```
+
+Las pruebas usan SQLite en memoria (`:memory:`) configurado en `phpunit.xml` y verifican aislamiento entre usuarios, límite de encuestas activas, envío anónimo, bloqueo de duplicados, honeypot y purga automática.
+
+---
+
+## Licencia
+
+MIT

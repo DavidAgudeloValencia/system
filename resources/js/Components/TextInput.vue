@@ -21,7 +21,7 @@ defineExpose({ focus: () => input.value.focus() });
 <template>
     <input
         ref="input"
-        class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+        class="bg-white border-0 text-[#111111] focus:ring-2 focus:ring-[#FA4A28] rounded-[4px] px-3 py-2 text-sm"
         :value="modelValue"
         @input="$emit('update:modelValue', $event.target.value)"
     >

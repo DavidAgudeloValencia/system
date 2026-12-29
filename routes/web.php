@@ -1,42 +1,52 @@
 <?php
 
-use App\Http\Controllers\AnswerController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\SurveyController;
-use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\PublicSurveyController;
+use App\Http\Controllers\SurveyFormController;
+use App\Http\Controllers\SurveyResultController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return redirect('/users');
+    return Inertia::render('Welcome', [
+        'canLogin' => Route::has('login'),
+        'canRegister' => Route::has('register'),
+        'limits' => [
+            'max_active' => config('survey.max_active_surveys_per_user'),
+            'max_questions' => config('survey.max_questions_per_survey'),
+            'max_responses' => config('survey.max_responses_per_survey'),
+            'max_days' => config('survey.max_duration_days'),
+            'grace_days' => config('survey.grace_period_days'),
+        ],
+    ]);
+})->name('home');
+
+Route::get('/locale/{locale}', function (string $locale) {
+    if (in_array($locale, ['es', 'en'], true)) {
+        session(['locale' => $locale]);
+    }
+
+    return back();
+})->name('locale.switch');
+
+Route::middleware(['auth'])->get('/dashboard', function () {
+    return redirect()->route('my-surveys.index');
+})->name('dashboard');
+
+// Rutas públicas anónimas para responder encuestas
+Route::get('/f/{token}', [PublicSurveyController::class, 'show'])->name('public.surveys.show');
+Route::post('/f/{token}', [PublicSurveyController::class, 'submit'])->name('public.surveys.submit');
+
+Route::middleware(['auth'])->prefix('my-surveys')->name('my-surveys.')->group(function () {
+    Route::get('/', [SurveyFormController::class, 'index'])->name('index');
+    Route::post('/', [SurveyFormController::class, 'store'])->name('store');
+    Route::get('/{survey}', [SurveyFormController::class, 'show'])->name('show');
+    Route::patch('/{survey}', [SurveyFormController::class, 'update'])->name('update');
+    Route::post('/{survey}/publish', [SurveyFormController::class, 'publish'])->name('publish');
+    Route::post('/{survey}/close', [SurveyFormController::class, 'close'])->name('close');
+    Route::post('/{survey}/duplicate', [SurveyFormController::class, 'duplicate'])->name('duplicate');
+    Route::delete('/{survey}', [SurveyFormController::class, 'destroy'])->name('destroy');
+
+    Route::get('/{survey}/summary', [SurveyResultController::class, 'summary'])->name('summary');
+    Route::get('/{survey}/responses', [SurveyResultController::class, 'responses'])->name('responses');
+    Route::get('/{survey}/export', [SurveyResultController::class, 'exportCsv'])->name('export');
 });
-
-// Users
-Route::get('/users', function () {
-    return Inertia::render('Users/Index');
-})->name('users');
-
-Route::get('/users', [UserController::class, 'index'])->name('users.index');
-Route::post('/users', [UserController::class, 'store'])->name('users.store');
-Route::patch('/users', [UserController::class, 'update'])->name('users.update');
-Route::delete('/users', [UserController::class, 'destroy'])->name('users.destroy');
-
-// Surveys
-Route::get('/surveys', function () {
-    return Inertia::render('Surveys/Index');
-})->name('surveys');
-
-Route::get('/surveys', [SurveyController::class, 'index'])->name('surveys.index');
-Route::post('/surveys', [SurveyController::class, 'store'])->name('surveys.store');
-Route::patch('/surveys', [SurveyController::class, 'update'])->name('surveys.update');
-Route::delete('/surveys', [SurveyController::class, 'destroy'])->name('surveys.destroy');
-
-// Questions
-Route::post('/questions/update', [QuestionController::class, 'update'])->name('questions.update');
-
-// Answers
-Route::post('/answers/getAvailableSurveys', [AnswerController::class, 'getAvailableSurveys'])->name('answers.getAvailableSurveys');
-Route::post('/answers/saveAnswers', [AnswerController::class, 'saveAnswers'])->name('answers.saveAnswers');
-
-Route::get('/user/{userId}/answers', [QuestionController::class, 'getUserAnswers'])->name('user.answers');
-Route::get('/user/{userId}/survey/{surveyId}/answers', [QuestionController::class, 'getUserAnswers'])->name('user.survey.answers');

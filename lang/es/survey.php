@@ -1,0 +1,52 @@
+<?php
+
+return [
+    'brand' => 'systemforms.',
+    'tagline' => 'ENCUESTAS ANÓNIMAS / SIN FRICCIÓN / BAJO COSTO',
+    'hero_badge' => '',
+    'hero_meta_title' => 'S/FORMS',
+    'hero_meta_text' => 'Crea, publica y analiza encuestas tipo Google Forms con aislamiento por usuario, protección anti-bot sin terceros y borrado automático tras 7 días de gracia.',
+    'hero_vertical_1' => 'SYSTEMFORMS',
+    'hero_vertical_2' => 'PRIVACIDAD Y',
+    'hero_vertical_3' => 'CONTROL TOTAL',
+    'cta_start' => 'CREAR CUENTA',
+    'cta_login' => 'INICIAR SESIÓN',
+    'cta_dashboard' => 'IR AL PANEL',
+    'nav_login' => 'INICIAR SESIÓN',
+    'nav_register' => 'REGISTRARSE',
+    'nav_dashboard' => 'PANEL',
+    'nav_features' => 'FUNCIONES',
+    'features_title' => 'capacidades.',
+    'features' => [
+        [
+            'num' => '001',
+            'title' => '7 TIPOS DE PREGUNTA',
+            'desc' => 'Texto corto, párrafo, opción única, casillas, lista desplegable, escala y fecha. Obligatorias u opcionales.',
+        ],
+        [
+            'num' => '002',
+            'title' => 'RESPUESTAS ANÓNIMAS',
+            'desc' => 'Enlaces difíciles de adivinar, rate limiting, honeypot, tiempo mínimo y control de duplicados sin guardar datos personales.',
+        ],
+        [
+            'num' => '003',
+            'title' => 'CADUCIDAD AUTOMÁTICA',
+            'desc' => 'Vigencia máxima de 30 días, 7 días de gracia para consultar/exportar CSV y borrado automático programado.',
+        ],
+        [
+            'num' => '004',
+            'title' => 'RESUMEN Y CSV',
+            'desc' => 'Contadores precalculados en tiempo real, respuestas individuales paginadas y exportación CSV segura en streaming.',
+        ],
+    ],
+    'login_title' => 'iniciar sesión.',
+    'login_subtitle' => 'Accede a tu panel de encuestas',
+    'email' => 'Correo electrónico',
+    'password' => 'Contraseña',
+    'remember' => 'Recordarme',
+    'forgot_password' => '¿Olvidaste tu contraseña?',
+    'login_button' => 'ENTRAR →',
+    'no_account' => '¿No tienes cuenta?',
+    'go_register' => 'REGISTRARSE',
+    'footer_note' => 'SYSTEMFORMS · SQLITE WAL · PRIVACIDAD POR DISEÑO',
+];

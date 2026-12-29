@@ -35,17 +35,12 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request)
     {
-        if (!is_null($request->user())) {
-            $userState = User::find($request->user()->id)->userstates->first();
-        } else {
-            $userState = [];
-        }
-
         return array_merge(parent::share($request), [
             'auth' => [
                 'user' => $request->user(),
-                'userState' =>  $userState,
             ],
+            'locale' => app()->getLocale(),
+            'translations' => __('survey'),
             'ziggy' => function () use ($request) {
                 return array_merge((new Ziggy())->toArray(), [
                     'location' => $request->url(),

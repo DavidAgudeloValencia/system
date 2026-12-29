@@ -1,17 +1,16 @@
 <script setup>
-import { Head, Link, useForm } from '@inertiajs/vue3';
-import AuthenticationCard from '@/Components/AuthenticationCard.vue';
-import AuthenticationCardLogo from '@/Components/AuthenticationCardLogo.vue';
-import Checkbox from '@/Components/Checkbox.vue';
+import { computed } from 'vue';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
-import TextInput from '@/Components/TextInput.vue';
 
 defineProps({
     canResetPassword: Boolean,
     status: String,
 });
+
+const page = usePage();
+const t = computed(() => page.props.translations || {});
+const locale = computed(() => page.props.locale || 'es');
 
 const form = useForm({
     email: '',
@@ -20,7 +19,7 @@ const form = useForm({
 });
 
 const submit = () => {
-    form.transform(data => ({
+    form.transform((data) => ({
         ...data,
         remember: form.remember ? 'on' : '',
     })).post(route('login'), {
@@ -30,61 +29,94 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Log in" />
+    <Head :title="`SystemForms — ${t.nav_login || 'Iniciar sesión'}`" />
 
-    <AuthenticationCard>
-        <template #logo>
-            <AuthenticationCardLogo />
-        </template>
+    <div class="min-h-screen bg-[#E6E6E6] text-[#111111] font-sans flex flex-col justify-between px-6 py-6 selection:bg-[#FA4A28] selection:text-white">
+        <header class="max-w-md w-full mx-auto flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em]">
+            <Link :href="route('home')" class="hover:text-[#FA4A28] transition-colors">
+                ← SYSTEMFORMS
+            </Link>
+            <div class="flex items-center gap-1.5 text-[10px]">
+                <Link :href="route('locale.switch', 'es')" :class="locale === 'es' ? 'text-[#FA4A28]' : 'text-[#4A4A4A]'">ES</Link>
+                <span class="text-[#4A4A4A]">/</span>
+                <Link :href="route('locale.switch', 'en')" :class="locale === 'en' ? 'text-[#FA4A28]' : 'text-[#4A4A4A]'">EN</Link>
+            </div>
+        </header>
 
-        <div v-if="status" class="mb-4 font-medium text-sm text-green-600">
-            {{ status }}
-        </div>
-
-        <form @submit.prevent="submit">
-            <div>
-                <InputLabel for="email" value="Email" />
-                <TextInput
-                    id="email"
-                    v-model="form.email"
-                    type="email"
-                    class="mt-1 block w-full"
-                    required
-                    autofocus
-                    autocomplete="username"
-                />
-                <InputError class="mt-2" :message="form.errors.email" />
+        <main class="max-w-md w-full mx-auto my-8">
+            <div class="mb-6">
+                <h1 class="text-4xl font-semibold tracking-tight lowercase">{{ t.login_title }}</h1>
+                <p class="mt-1 text-[10px] uppercase tracking-[0.12em] text-[#4A4A4A]">{{ t.login_subtitle }}</p>
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="password" value="Password" />
-                <TextInput
-                    id="password"
-                    v-model="form.password"
-                    type="password"
-                    class="mt-1 block w-full"
-                    required
-                    autocomplete="current-password"
-                />
-                <InputError class="mt-2" :message="form.errors.password" />
-            </div>
+            <div class="bg-[#DCDCDC] rounded-[6px] p-6">
+                <div v-if="status" class="mb-4 px-3 py-2 bg-[#111111] text-[#FA4A28] text-[11px] font-bold uppercase tracking-[0.08em]">
+                    {{ status }}
+                </div>
 
-            <div class="block mt-4">
-                <label class="flex items-center">
-                    <Checkbox v-model:checked="form.remember" name="remember" />
-                    <span class="ms-2 text-sm text-gray-600">Remember me</span>
-                </label>
-            </div>
+                <form @submit.prevent="submit" class="space-y-4">
+                    <div>
+                        <label for="email" class="block text-[10px] font-bold uppercase tracking-[0.12em] mb-1">
+                            {{ t.email }}
+                        </label>
+                        <input
+                            id="email"
+                            v-model="form.email"
+                            type="email"
+                            required
+                            autofocus
+                            autocomplete="username"
+                            class="w-full bg-white border-0 rounded-[4px] px-3 py-2.5 text-sm focus:ring-2 focus:ring-[#FA4A28]"
+                        />
+                        <InputError class="mt-1" :message="form.errors.email" />
+                    </div>
 
-            <div class="flex items-center justify-end mt-4">
-                <Link v-if="canResetPassword" :href="route('password.request')" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                    Forgot your password?
-                </Link>
+                    <div>
+                        <label for="password" class="block text-[10px] font-bold uppercase tracking-[0.12em] mb-1">
+                            {{ t.password }}
+                        </label>
+                        <input
+                            id="password"
+                            v-model="form.password"
+                            type="password"
+                            required
+                            autocomplete="current-password"
+                            class="w-full bg-white border-0 rounded-[4px] px-3 py-2.5 text-sm focus:ring-2 focus:ring-[#FA4A28]"
+                        />
+                        <InputError class="mt-1" :message="form.errors.password" />
+                    </div>
 
-                <PrimaryButton class="ms-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                    Log in
-                </PrimaryButton>
+                    <div class="flex items-center justify-between text-[11px]">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input v-model="form.remember" type="checkbox" class="rounded text-[#FA4A28] focus:ring-[#FA4A28]" />
+                            <span class="uppercase tracking-[0.08em] text-[10px] font-bold text-[#4A4A4A]">{{ t.remember }}</span>
+                        </label>
+
+                        <Link v-if="canResetPassword" :href="route('password.request')" class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#4A4A4A] hover:text-[#111111]">
+                            {{ t.forgot_password }}
+                        </Link>
+                    </div>
+
+                    <button
+                        type="submit"
+                        :disabled="form.processing"
+                        class="w-full py-3 bg-[#111111] text-[#FA4A28] text-[11px] font-bold uppercase tracking-[0.14em] hover:bg-black transition-colors disabled:opacity-50"
+                    >
+                        {{ t.login_button }}
+                    </button>
+                </form>
+
+                <div class="mt-5 pt-4 border-t border-[#111111]/15 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.1em]">
+                    <span class="text-[#4A4A4A]">{{ t.no_account }}</span>
+                    <Link :href="route('register')" class="text-[#FA4A28] hover:text-[#111111] transition-colors">
+                        {{ t.go_register }} →
+                    </Link>
+                </div>
             </div>
-        </form>
-    </AuthenticationCard>
+        </main>
+
+        <footer class="max-w-md w-full mx-auto text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">
+            {{ t.footer_note }}
+        </footer>
+    </div>
 </template>

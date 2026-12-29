@@ -1,0 +1,52 @@
+<?php
+
+return [
+    'brand' => 'systemforms.',
+    'tagline' => 'ANONYMOUS SURVEYS / ZERO FRICTION / LOW COST',
+    'hero_badge' => '',
+    'hero_meta_title' => 'S/FORMS',
+    'hero_meta_text' => 'Create, publish, and analyze Google Forms-style surveys with strict per-user isolation, third-party-free anti-bot protection, and automatic deletion after a 7-day grace period.',
+    'hero_vertical_1' => 'SYSTEMFORMS',
+    'hero_vertical_2' => 'PRIVACY AND',
+    'hero_vertical_3' => 'FULL CONTROL',
+    'cta_start' => 'CREATE ACCOUNT',
+    'cta_login' => 'LOG IN',
+    'cta_dashboard' => 'GO TO DASHBOARD',
+    'nav_login' => 'LOG IN',
+    'nav_register' => 'REGISTER',
+    'nav_dashboard' => 'DASHBOARD',
+    'nav_features' => 'FEATURES',
+    'features_title' => 'capabilities.',
+    'features' => [
+        [
+            'num' => '001',
+            'title' => '7 QUESTION TYPES',
+            'desc' => 'Short text, paragraph, single choice, checkboxes, dropdown, scale, and date. Required or optional.',
+        ],
+        [
+            'num' => '002',
+            'title' => 'ANONYMOUS RESPONSES',
+            'desc' => 'Hard-to-guess links, rate limiting, honeypot, minimum fill time, and duplicate prevention without storing personal data.',
+        ],
+        [
+            'num' => '003',
+            'title' => 'AUTO EXPIRATION',
+            'desc' => '30-day maximum lifetime, 7-day grace period to review/export CSV, and scheduled automatic deletion.',
+        ],
+        [
+            'num' => '004',
+            'title' => 'SUMMARY & CSV',
+            'desc' => 'Precalculated real-time counters, paginated individual responses, and safe streaming CSV export.',
+        ],
+    ],
+    'login_title' => 'log in.',
+    'login_subtitle' => 'Access your survey dashboard',
+    'email' => 'Email',
+    'password' => 'Password',
+    'remember' => 'Remember me',
+    'forgot_password' => 'Forgot your password?',
+    'login_button' => 'SIGN IN →',
+    'no_account' => "Don't have an account?",
+    'go_register' => 'REGISTER',
+    'footer_note' => 'SYSTEMFORMS · SQLITE WAL · PRIVACY BY DESIGN',
+];

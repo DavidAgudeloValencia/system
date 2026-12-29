@@ -3,7 +3,7 @@ import Layout from '@/Layouts/Layout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
-import { Head, useForm } from '@inertiajs/inertia-vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 import axios from 'axios';
 
 import { ref, watch } from 'vue';
