@@ -15,7 +15,7 @@ const isAuth = computed(() => Boolean(page.props.auth?.user));
 
 const creator = {
     name: 'DAVID AGUDELO VALENCIA',
-    role: locale.value === 'es' ? 'INGENIERO DE SOFTWARE & ARQUITECTURA' : 'SOFTWARE ENGINEER & ARCHITECT',
+    role: locale.value === 'es' ? 'DESARROLLADOR DE SOFTWARE & ARQUITECTURA' : 'SOFTWARE ENGINEER & ARCHITECT',
     linkedin: 'https://www.linkedin.com/in/david-agudelo-valencia/',
 };
 </script>
