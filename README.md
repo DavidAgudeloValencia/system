@@ -75,6 +75,24 @@ php artisan serve
 
 ---
 
+## Publicidad (Google AdSense) y SEO
+
+El script de AdSense (`ca-pub-7366381665411002`) se carga en todas las páginas desde `resources/views/app.blade.php`, junto con `ads.txt`, la meta de verificación y el bloque `meta name="google-adsense-account"`.
+
+Los anuncios manuales son discretos: van en flujo normal, etiquetados como **PUBLICIDAD**, fuera del contenido principal en la portada y debajo del formulario en las encuestas públicas; nunca cubren preguntas ni botones. Para activarlos hay que crear dos bloques de anuncios de display en AdSense y definir sus IDs:
+
+```dotenv
+ADSENSE_CLIENT=ca-pub-7366381665411002
+ADSENSE_SLOT_HOME=          # bloque responsive horizontal de la portada
+ADSENSE_SLOT_SURVEY=        # bloque responsive horizontal de las encuestas públicas
+```
+
+Si un slot queda vacío, su espacio no se renderiza (no deja huecos vacíos). En el panel de AdSense conviene dejar **Auto ads** desactivado o configurado en modo discreto para que no aparezcan anuncios fijos o superpuestos sobre la encuesta.
+
+SEO: cada ruta pública envía título, descripción, keywords, canonical, Open Graph/Twitter y JSON-LD desde el servidor (`HandleInertiaRequests::seoFor()`); la imagen social es `public/og-systemforms.png`. Los buscadores reciben `/sitemap.xml` (portada y páginas legales) y `public/robots.txt`. Las vistas privadas y las encuestas públicas (`/f/{token}`) se marcan `noindex` para no exponer enlaces ni respuestas en buscadores.
+
+---
+
 ## Cron en producción
 
 El comando `surveys:purge-expired` está programado cada hora en `routes/console.php`. En Laravel Cloud basta con activar el **Scheduler** en la instancia de la aplicación; Cloud lee `schedule:list` en el deploy y despierta la app solo cuando la tarea está programada. En un servidor propio, usa:
