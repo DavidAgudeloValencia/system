@@ -4,7 +4,7 @@ return [
     'common' => [
         'kicker' => 'LEGAL / SYSTEMFORMS',
         'updated_label' => 'LAST UPDATED',
-        'updated' => 'DECEMBER 29, 2026',
+        'updated' => 'JANUARY 1, 2027',
         'version' => 'VERSION 1.0',
         'back_home' => '← BACK TO HOME',
         'index_title' => 'CONTENTS',
@@ -109,7 +109,7 @@ return [
                 [
                     'title' => 'Third-party links and services',
                     'paragraphs' => [
-                        'The Platform may link to external sites (for example LinkedIn) and relies on infrastructure providers such as Laravel Cloud and the fonts.bunny.net typography service. We do not control third-party content or policies; their use is governed by their own terms.',
+                        'The Platform may link to external sites (for example LinkedIn) and relies on infrastructure providers such as Laravel Cloud and the fonts.bunny.net typography service. Some pages display ads served by Google AdSense (Google LLC), a third-party advertising service with its own policies. We do not control third-party content or policies; their use is governed by their own terms.',
                     ],
                 ],
                 [
@@ -174,7 +174,7 @@ return [
                 [
                     'title' => 'Cookies and similar technologies',
                     'paragraphs' => [
-                        'We only use cookies necessary for the session, CSRF protection and language preference. We do not use advertising or profiling cookies or third-party analytics tools. See the Cookie Policy for details.',
+                        'We use cookies necessary for the session, CSRF protection and language preference, as well as Google AdSense (Google LLC) advertising cookies and identifiers, which may use data such as your IP address, browser type and pages visited to display ads and measure their performance. Google AdSense does not receive the content of your responses and cannot access form fields. See the Cookie Policy for details and for how to opt out of ad personalization.',
                     ],
                 ],
                 [
@@ -189,7 +189,7 @@ return [
                 [
                     'title' => 'Processors and international transfers',
                     'paragraphs' => [
-                        'To operate the service we rely on providers acting as data processors: Laravel Cloud (application and database hosting, with servers outside Colombia, typically in the United States), fonts.bunny.net (font delivery), GitHub (source code hosting) and the transactional email provider configured for notifications.',
+                        'To operate the service we rely on providers acting as data processors: Laravel Cloud (application and database hosting, with servers outside Colombia, typically in the United States), fonts.bunny.net (font delivery), GitHub (source code hosting) and the transactional email provider configured for notifications. Advertising is served by Google AdSense (Google LLC), which acts as an independent third party and processes technical and usage data under its own policies.',
                         'By using the Platform you authorize the international transfers strictly necessary to operate the service, pursuant to Article 26 of Law 1581 of 2012. We apply reasonable technical and contractual safeguards to protect the information.',
                     ],
                 ],
@@ -227,7 +227,7 @@ return [
             'number' => '003',
             'label' => 'COOKIE POLICY',
             'title' => 'cookie policy.',
-            'summary' => 'Which cookies and technical storage SystemForms uses, what they are for and how you can control them. We do not use advertising or third-party trackers.',
+            'summary' => 'Which cookies and technical storage SystemForms uses, what they are for and how you can control them. Includes technical cookies and Google AdSense advertising.',
             'sections' => [
                 [
                     'title' => 'What cookies are',
@@ -256,7 +256,15 @@ return [
                 [
                     'title' => 'Third-party cookies and services',
                     'paragraphs' => [
-                        'We do not use advertising or profiling cookies or third-party analytics tools (such as Google Analytics). Typography is loaded from fonts.bunny.net, a service that does not set tracking cookies; like any external resource request, that provider may receive your IP address to deliver the fonts.',
+                        'We use necessary technical cookies and, on pages that display ads, Google AdSense (Google LLC) cookies and identifiers. Typography is loaded from fonts.bunny.net, a service that does not set tracking cookies; like any external resource request, that provider may receive your IP address to deliver the fonts.',
+                    ],
+                ],
+                [
+                    'title' => 'Google AdSense advertising',
+                    'paragraphs' => [
+                        'On the home page and each public survey page we may display ads served by Google AdSense. To deliver and measure those ads, Google may use its own cookies (such as IDE or DoubleClick cookies), device identifiers and technical data such as your IP address, browser, language and pages visited. Ads appear in blocks separate from the content and never cover the form or prevent you from responding.',
+                        'Google may show personalized ads based on your visits to this or other websites. You can opt out of ad personalization at https://adssettings.google.com and see how Google uses data at https://policies.google.com/technologies/partner-sites. If you block these cookies in your browser, ads may not be shown or may not be personalized.',
+                        'Google AdSense cannot access the data you type inside a survey or the results stored by SystemForms; the advertising script only knows the public page you are viewing and technical data from your browser.',
                     ],
                 ],
                 [

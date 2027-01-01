@@ -4,7 +4,7 @@ return [
     'common' => [
         'kicker' => 'LEGAL / SYSTEMFORMS',
         'updated_label' => 'ÚLTIMA ACTUALIZACIÓN',
-        'updated' => '29 DE DICIEMBRE DE 2026',
+        'updated' => '1 DE ENERO DE 2027',
         'version' => 'VERSIÓN 1.0',
         'back_home' => '← VOLVER AL INICIO',
         'index_title' => 'CONTENIDO',
@@ -109,7 +109,7 @@ return [
                 [
                     'title' => 'Enlaces y servicios de terceros',
                     'paragraphs' => [
-                        'La Plataforma puede enlazar sitios externos (por ejemplo, LinkedIn) y se apoya en proveedores de infraestructura como Laravel Cloud y en el servicio de fuentes tipográficas fonts.bunny.net. No controlamos los contenidos ni las políticas de terceros; su uso se rige por sus propias condiciones.',
+                        'La Plataforma puede enlazar sitios externos (por ejemplo, LinkedIn) y se apoya en proveedores de infraestructura como Laravel Cloud y en el servicio de fuentes tipográficas fonts.bunny.net. Algunas páginas muestran anuncios servidos por Google AdSense (Google LLC), un servicio de publicidad de terceros con sus propias políticas. No controlamos los contenidos ni las políticas de terceros; su uso se rige por sus propias condiciones.',
                     ],
                 ],
                 [
@@ -174,7 +174,7 @@ return [
                 [
                     'title' => 'Cookies y tecnologías similares',
                     'paragraphs' => [
-                        'Usamos únicamente cookies necesarias para la sesión, la protección CSRF y la preferencia de idioma. No usamos cookies publicitarias, de perfilamiento ni herramientas de analítica de terceros. Consulta la Política de Cookies para el detalle.',
+                        'Usamos cookies necesarias para la sesión, la protección CSRF y la preferencia de idioma, además de cookies e identificadores de publicidad de Google AdSense (Google LLC), que pueden usar datos como tu dirección IP, tipo de navegador y páginas visitadas para mostrar anuncios y medir su rendimiento. Google AdSense no recibe el contenido de tus respuestas ni puede acceder a los campos del formulario. Consulta la Política de Cookies para el detalle y para saber cómo desactivar la personalización de anuncios.',
                     ],
                 ],
                 [
@@ -189,7 +189,7 @@ return [
                 [
                     'title' => 'Encargados y transferencias internacionales',
                     'paragraphs' => [
-                        'Para operar el servicio nos apoyamos en proveedores que actúan como encargados del tratamiento: Laravel Cloud (alojamiento de la aplicación y base de datos, con servidores fuera de Colombia, típicamente en Estados Unidos), fonts.bunny.net (entrega de fuentes tipográficas), GitHub (alojamiento del código) y el proveedor de correo transaccional que se configure para notificaciones.',
+                        'Para operar el servicio nos apoyamos en proveedores que actúan como encargados del tratamiento: Laravel Cloud (alojamiento de la aplicación y base de datos, con servidores fuera de Colombia, típicamente en Estados Unidos), fonts.bunny.net (entrega de fuentes tipográficas), GitHub (alojamiento del código) y el proveedor de correo transaccional que se configure para notificaciones. La publicidad es servida por Google AdSense (Google LLC), que actúa como tercero independiente y trata datos técnicos y de uso según sus propias políticas.',
                         'Al utilizar la Plataforma autorizas las transferencias internacionales estrictamente necesarias para la operación del servicio, conforme al artículo 26 de la Ley 1581 de 2012. Aplicamos medidas técnicas y contractuales razonables para proteger la información.',
                     ],
                 ],
@@ -227,7 +227,7 @@ return [
             'number' => '003',
             'label' => 'POLÍTICA DE COOKIES',
             'title' => 'política de cookies.',
-            'summary' => 'Qué cookies y almacenamiento técnico utiliza SystemForms, para qué sirven y cómo puedes controlarlas. No usamos publicidad ni rastreadores de terceros.',
+            'summary' => 'Qué cookies y almacenamiento técnico utiliza SystemForms, para qué sirven y cómo puedes controlarlas. Incluye cookies técnicas y publicidad de Google AdSense.',
             'sections' => [
                 [
                     'title' => 'Qué son las cookies',
@@ -256,7 +256,15 @@ return [
                 [
                     'title' => 'Cookies y servicios de terceros',
                     'paragraphs' => [
-                        'No utilizamos cookies publicitarias, de perfilamiento ni herramientas de analítica de terceros (como Google Analytics). La tipografía se carga desde fonts.bunny.net, un servicio que no instala cookies de seguimiento; como cualquier solicitud de recursos externos, ese proveedor puede recibir tu dirección IP para entregar las fuentes.',
+                        'Usamos cookies técnicas necesarias y, en las páginas que muestran anuncios, cookies e identificadores de Google AdSense (Google LLC). La tipografía se carga desde fonts.bunny.net, un servicio que no instala cookies de seguimiento; como cualquier solicitud de recursos externos, ese proveedor puede recibir tu dirección IP para entregar las fuentes.',
+                    ],
+                ],
+                [
+                    'title' => 'Publicidad de Google AdSense',
+                    'paragraphs' => [
+                        'En la portada y en la página pública de cada encuesta podemos mostrar anuncios servidos por Google AdSense. Para entregar y medir esos anuncios, Google puede usar cookies propias (como IDE o cookies de DoubleClick), identificadores del dispositivo y datos técnicos como tu dirección IP, navegador, idioma y páginas visitadas. Los anuncios se muestran en bloques separados del contenido y nunca tapan el formulario ni impiden responder.',
+                        'Google puede mostrar anuncios personalizados según tus visitas a este u otros sitios. Puedes desactivar la personalización de anuncios en https://adssettings.google.com y consultar cómo usa Google los datos en https://policies.google.com/technologies/partner-sites. Si bloqueas estas cookies en tu navegador, los anuncios pueden dejar de mostrarse o no ser personalizados.',
+                        'Google AdSense no tiene acceso a los datos que escribes dentro de una encuesta ni a los resultados que guarda SystemForms; el script de anuncios solo conoce la página pública que estás viendo y datos técnicos de tu navegador.',
                     ],
                 ],
                 [

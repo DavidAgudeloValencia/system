@@ -12,6 +12,7 @@ const props = defineProps({
 const page = usePage();
 const t = computed(() => page.props.translations || {});
 const locale = computed(() => page.props.locale || 'es');
+const seoTitle = computed(() => page.props.seo?.title || `${props.document.label} — SystemForms`);
 
 const routeNames = {
     terms: 'legal.terms',
@@ -29,7 +30,7 @@ const slug = (index) => `seccion-${pad(index + 1)}`;
 </script>
 
 <template>
-    <Head :title="`${document.label} — SystemForms`" />
+    <Head :title="seoTitle" />
 
     <div class="min-h-screen w-full bg-[#E6E6E6] text-[#111111] font-sans overflow-x-hidden selection:bg-[#FA4A28] selection:text-white">
         <!-- Header -->

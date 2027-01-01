@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'adsense' => [
+        'client' => env('ADSENSE_CLIENT', 'ca-pub-7366381665411002'),
+        'slot_home' => env('ADSENSE_SLOT_HOME'),
+        'slot_survey' => env('ADSENSE_SLOT_SURVEY'),
+    ],
+
 ];

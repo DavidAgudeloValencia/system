@@ -1,2 +1,9 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /my-surveys
+Disallow: /api/
+Disallow: /user
+Disallow: /users
+
+Sitemap: https://systemforms.online/sitemap.xml

@@ -65,4 +65,9 @@ return [
     'terms_accept_b' => 'y la',
     'terms_accept_privacy' => 'política de privacidad',
     'terms_accept_c' => '.',
+    'seo_title' => 'SystemForms — Encuestas anónimas online, privadas y sin fricción',
+    'seo_description' => 'Crea, publica y analiza encuestas anónimas con SystemForms: 7 tipos de pregunta, protección anti-bot, resultados en tiempo real, exportación CSV y borrado automático. Gratis y sin registro para responder.',
+    'seo_keywords' => 'encuestas anónimas, crear encuestas online, hacer encuestas gratis, alternativa a Google Forms, formularios anónimos, encuestas privadas, encuestas con exportación CSV, SystemForms',
+    'seo_survey_description' => 'Responde esta encuesta anónima creada con SystemForms. No necesitas cuenta y tus respuestas no se asocian con tu identidad.',
+    'ads_label' => 'PUBLICIDAD',
 ];

@@ -21,6 +21,33 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
+Route::get('/sitemap.xml', function () {
+    $base = rtrim((string) (config('app.url') ?: url('/')), '/');
+    $lastmod = now()->toDateString();
+
+    $pages = [
+        ['loc' => $base . '/', 'changefreq' => 'weekly', 'priority' => '1.0'],
+        ['loc' => $base . '/terminos', 'changefreq' => 'monthly', 'priority' => '0.5'],
+        ['loc' => $base . '/privacidad', 'changefreq' => 'monthly', 'priority' => '0.5'],
+        ['loc' => $base . '/cookies', 'changefreq' => 'monthly', 'priority' => '0.4'],
+        ['loc' => $base . '/aviso-legal', 'changefreq' => 'yearly', 'priority' => '0.3'],
+    ];
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($pages as $page) {
+        $xml .= "  <url>\n";
+        $xml .= '    <loc>' . htmlspecialchars($page['loc'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</loc>\n";
+        $xml .= '    <lastmod>' . $lastmod . "</lastmod>\n";
+        $xml .= '    <changefreq>' . $page['changefreq'] . "</changefreq>\n";
+        $xml .= '    <priority>' . $page['priority'] . "</priority>\n";
+        $xml .= "  </url>\n";
+    }
+    $xml .= '</urlset>' . "\n";
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
+
 Route::get('/locale/{locale}', function (string $locale) {
     if (in_array($locale, ['es', 'en'], true)) {
         session(['locale' => $locale]);

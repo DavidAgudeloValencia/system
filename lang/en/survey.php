@@ -65,4 +65,9 @@ return [
     'terms_accept_b' => 'and the',
     'terms_accept_privacy' => 'privacy policy',
     'terms_accept_c' => '.',
+    'seo_title' => 'SystemForms — Anonymous online surveys, private and frictionless',
+    'seo_description' => 'Create, publish and analyze anonymous surveys with SystemForms: 7 question types, anti-bot protection, real-time results, CSV export and automatic deletion. Free to use, no account required to respond.',
+    'seo_keywords' => 'anonymous surveys, create online surveys, free survey maker, Google Forms alternative, private forms, anonymous questionnaires, CSV survey export, SystemForms',
+    'seo_survey_description' => 'Answer this anonymous survey created with SystemForms. No account needed and your responses are not linked to your identity.',
+    'ads_label' => 'ADVERTISEMENT',
 ];

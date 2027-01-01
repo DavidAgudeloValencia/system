@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
+import AdSlot from '@/Components/AdSlot.vue';
 
 defineProps({
     canLogin: Boolean,
@@ -12,6 +13,7 @@ const page = usePage();
 const t = computed(() => page.props.translations || {});
 const locale = computed(() => page.props.locale || 'es');
 const isAuth = computed(() => Boolean(page.props.auth?.user));
+const seoTitle = computed(() => page.props.seo?.title || 'SystemForms');
 
 const creator = {
     name: 'DAVID AGUDELO VALENCIA',
@@ -21,7 +23,7 @@ const creator = {
 </script>
 
 <template>
-    <Head title="SystemForms" />
+    <Head :title="seoTitle" />
 
     <div class="min-h-screen w-full bg-[#E6E6E6] text-[#111111] font-sans overflow-x-hidden selection:bg-[#FA4A28] selection:text-white">
         <!-- Header full-width según referencia -->
@@ -175,6 +177,9 @@ const creator = {
                 </article>
             </div>
         </section>
+
+        <!-- Publicidad discreta: en flujo, fuera del contenido principal y sin cubrir nada -->
+        <AdSlot placement="home" class="w-full px-6 md:px-12 lg:px-16 pb-10" />
 
         <!-- Footer con datos del creador y LinkedIn -->
         <footer class="w-full px-6 md:px-12 lg:px-16 py-8 border-t border-[#111111]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">

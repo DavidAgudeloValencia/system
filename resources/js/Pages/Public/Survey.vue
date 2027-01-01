@@ -1,7 +1,8 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import axios from 'axios';
+import AdSlot from '@/Components/AdSlot.vue';
 
 const props = defineProps({
     survey: { type: Object, required: true },
@@ -15,6 +16,7 @@ for (const q of props.survey.questions || []) {
 }
 
 const website = ref(''); // honeypot
+const seoTitle = computed(() => props.survey?.title ? `${props.survey.title} — SystemForms` : 'SystemForms');
 const submitting = ref(false);
 const submitted = ref(false);
 const message = ref('');
@@ -53,7 +55,7 @@ async function submit() {
 </script>
 
 <template>
-    <Head :title="`${survey.title} — SystemForms`" />
+    <Head :title="seoTitle" />
 
     <div class="min-h-screen bg-[#E6E6E6] text-[#111111] font-sans py-10 px-6 selection:bg-[#FA4A28] selection:text-white">
         <div class="max-w-2xl mx-auto">
@@ -171,6 +173,9 @@ async function submit() {
                     {{ submitting ? 'ENVIANDO...' : 'ENVIAR RESPUESTA →' }}
                 </button>
             </form>
+
+            <!-- Publicidad discreta debajo del formulario: no interrumpe preguntas ni envío -->
+            <AdSlot placement="survey" class="mt-8" />
 
             <footer class="mt-8 pt-4 border-t border-[#111111]/15 flex flex-wrap items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">
                 <span>SYSTEMFORMS · RESPUESTA ANÓNIMA</span>
